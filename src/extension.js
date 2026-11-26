@@ -1,5 +1,7 @@
 import * as vscode from 'vscode';
 import http from 'http';
+import fs from 'fs';
+import path from 'path';
 import {
     COMMANDS,
     CONFIG_SECTION,
@@ -47,7 +49,7 @@ async function saveExtensionConfig(cfg) {
     await config.update('lineHeight', cfg.lineHeight, vscode.ConfigurationTarget.Global);
 }
 
-function startBridgeServer() {
+function startBridgeServer(extensionPath) {
     if (bridgeServer) return;
 
     try {
@@ -69,6 +71,20 @@ function startBridgeServer() {
                 });
                 res.end(JSON.stringify(activeConfig || getExtensionConfig()));
                 return;
+            }
+
+            if (req.url && (req.url.startsWith('/Vazirmatn-Variable.woff2') || req.url.startsWith('/Dubai-Regular.ttf'))) {
+                const isVazir = req.url.startsWith('/Vazirmatn-Variable.woff2');
+                const fileName = isVazir ? 'Vazirmatn-Variable.woff2' : 'Dubai-Regular.ttf';
+                const fontPath = path.join(extensionPath, 'assets', 'fonts', fileName);
+                if (fs.existsSync(fontPath)) {
+                    res.writeHead(200, {
+                        'Content-Type': isVazir ? 'font/woff2' : 'font/ttf',
+                        'Cache-Control': 'public, max-age=86400'
+                    });
+                    fs.createReadStream(fontPath).pipe(res);
+                    return;
+                }
             }
 
             res.writeHead(404);
@@ -148,7 +164,7 @@ export function activate(context) {
     const appRoot = vscode.env.appRoot;
 
     activeConfig = { ...getExtensionConfig(), version: Date.now() };
-    startBridgeServer();
+    startBridgeServer(context.extensionPath);
 
     context.subscriptions.push({
         dispose: () => {

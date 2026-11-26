@@ -6,7 +6,8 @@ import {
     PATCH_MARKER_END,
     CSS_FILENAME,
     JS_FILENAME,
-    STATE_FILENAME
+    STATE_FILENAME,
+    BRIDGE_PORT
 } from './constants.js';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -22,6 +23,9 @@ const WORKBENCH_DIR_CANDIDATES = [
 
 const HTML_PATTERN = /^workbench(?:-[\w-]+)?\.html$/i;
 const PATCH_REGEX = new RegExp(`\\r?\\n?[ \\t]*${escapeRegExp(PATCH_MARKER_START)}[\\s\\S]*?${escapeRegExp(PATCH_MARKER_END)}[ \\t]*\\r?\\n?`, 'g');
+const MAIN_PATCH_START = '/* FANTIGRAVITY-IDE-RTL-START */';
+const MAIN_PATCH_END = '/* FANTIGRAVITY-IDE-RTL-END */';
+const MAIN_PATCH_REGEX = /\r?\n?\/\* FANTIGRAVITY-IDE-RTL-START \*\/[\s\S]*?\/\* FANTIGRAVITY-IDE-RTL-END \*\/\r?\n?/g;
 
 function escapeRegExp(string) {
     return string.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -67,6 +71,12 @@ export function findWorkbenchTargets(appRoot) {
     return targets;
 }
 
+function getMainJsPath(appRoot) {
+    if (!appRoot || typeof appRoot !== 'string') return null;
+    const p = path.join(appRoot, 'out', 'main.js');
+    return fs.existsSync(p) ? p : null;
+}
+
 /**
  * Check if FAntigravity patch is applied
  */
@@ -74,13 +84,27 @@ export function isPatchApplied(appRoot) {
     const targets = findWorkbenchTargets(appRoot);
     if (targets.length === 0) return false;
 
+    let htmlPatched = false;
     for (const target of targets) {
         try {
             const content = fs.readFileSync(target.htmlPath, 'utf8');
-            if (content.includes(PATCH_MARKER_START)) return true;
+            if (content.includes(PATCH_MARKER_START)) {
+                htmlPatched = true;
+                break;
+            }
         } catch (_) {}
     }
-    return false;
+    if (!htmlPatched) return false;
+
+    const mainJsPath = getMainJsPath(appRoot);
+    if (mainJsPath) {
+        try {
+            const mainContent = fs.readFileSync(mainJsPath, 'utf8');
+            if (!mainContent.includes(MAIN_PATCH_START)) return false;
+        } catch (_) {}
+    }
+
+    return true;
 }
 
 /**
@@ -219,6 +243,100 @@ export function injectChatStyles(appRoot, config) {
         }
     }
 
+    // Patch out/main.js for Electron iframe/webview injection (Antigravity IDE 1.107+)
+    const mainJsPath = getMainJsPath(appRoot);
+    if (mainJsPath) {
+        try {
+            let mainCode = fs.readFileSync(mainJsPath, 'utf8');
+            mainCode = mainCode.replace(MAIN_PATCH_REGEX, '');
+
+            const mainBackupPath = `${mainJsPath}.bak`;
+            if (!fs.existsSync(mainBackupPath)) {
+                fs.copyFileSync(mainJsPath, mainBackupPath);
+            }
+
+            const mainHook = `\n${MAIN_PATCH_START}
+(async () => {
+  try {
+    const __fgElectron = await import('electron');
+    const app = __fgElectron.app || (__fgElectron.default && __fgElectron.default.app);
+    const webContents = __fgElectron.webContents || (__fgElectron.default && __fgElectron.default.webContents);
+    const webFrameMain = __fgElectron.webFrameMain || (__fgElectron.default && __fgElectron.default.webFrameMain);
+    const __fgFs = await import('fs');
+    const __fgPath = await import('path');
+    const __fgUrl = await import('url');
+
+    const __fgOutDir = __fgPath.dirname(__fgUrl.fileURLToPath(import.meta.url));
+    const __fgWbDir = __fgPath.join(__fgOutDir, 'vs', 'code', 'electron-browser', 'workbench');
+    const __fgCssPath = __fgPath.join(__fgWbDir, '${CSS_FILENAME}');
+    const __fgJsPath = __fgPath.join(__fgWbDir, '${JS_FILENAME}');
+    const __fgStatePath = __fgPath.join(__fgWbDir, '${STATE_FILENAME}');
+    const __fgBridge = 'http://127.0.0.1:${BRIDGE_PORT}';
+
+    const __fgInjectFrame = (frame) => {
+      try {
+        if (!frame || frame.isDestroyed()) return;
+        const u = frame.url || '';
+        if (!/^https?:\\/\\/(?:127\\.0\\.0\\.1|localhost):\\d+/i.test(u)) return;
+        if (!__fgFs.existsSync(__fgStatePath)) return;
+        const state = JSON.parse(__fgFs.readFileSync(__fgStatePath, 'utf8'));
+        if (state.enabled === false) return;
+        const cssRaw = __fgFs.existsSync(__fgCssPath) ? __fgFs.readFileSync(__fgCssPath, 'utf8') : '';
+        const jsRaw = __fgFs.existsSync(__fgJsPath) ? __fgFs.readFileSync(__fgJsPath, 'utf8') : '';
+        const css = cssRaw
+          .replace(/url\\(['"]?\\.\\/Vazirmatn-Variable\\.woff2['"]?\\)/g, "url('" + __fgBridge + "/Vazirmatn-Variable.woff2')")
+          .replace(/url\\(['"]?\\.\\/Dubai-Regular\\.ttf['"]?\\)/g, "url('" + __fgBridge + "/Dubai-Regular.ttf')");
+        const js = jsRaw
+          .replace(/url\\(['"]?\\.\\/Vazirmatn-Variable\\.woff2['"]?\\)/g, "url('" + __fgBridge + "/Vazirmatn-Variable.woff2')")
+          .replace(/url\\(['"]?\\.\\/Dubai-Regular\\.ttf['"]?\\)/g, "url('" + __fgBridge + "/Dubai-Regular.ttf')");
+        const boot = '(() => { if (window.__FANTIGRAVITY_IDE_LOADED__) return; window.__FANTIGRAVITY_IDE_LOADED__ = true; try { var s = document.getElementById("fantigravity-base-css"); if (!s) { s = document.createElement("style"); s.id = "fantigravity-base-css"; (document.head || document.documentElement).appendChild(s); } s.textContent = ' + JSON.stringify(css) + '; } catch (_) {} try { ' + js + ' } catch (e) { console.error("FAntigravity IDE iframe error:", e); } })();';
+        frame.executeJavaScript(boot).catch(() => {});
+      } catch (_) {}
+    };
+
+    const __fgScanWc = (wc) => {
+      try {
+        if (!wc || wc.isDestroyed()) return;
+        if (wc.mainFrame && wc.mainFrame.framesInSubtree) {
+          for (const f of wc.mainFrame.framesInSubtree) __fgInjectFrame(f);
+        }
+      } catch (_) {}
+    };
+
+    const __fgHookWc = (wc) => {
+      try {
+        if (!wc || wc.isDestroyed() || wc.__fgHooked) return;
+        wc.__fgHooked = true;
+        wc.on('did-frame-finish-load', (_e, _isMain, procId, routId) => {
+          try {
+            if (webFrameMain && procId !== undefined && routId !== undefined) {
+              const frame = webFrameMain.fromId(procId, routId);
+              if (frame) __fgInjectFrame(frame);
+            }
+          } catch (_) {}
+          __fgScanWc(wc);
+        });
+        wc.on('did-finish-load', () => __fgScanWc(wc));
+        wc.on('dom-ready', () => __fgScanWc(wc));
+        __fgScanWc(wc);
+      } catch (_) {}
+    };
+
+    if (app) {
+      app.on('web-contents-created', (_ev, wc) => __fgHookWc(wc));
+    }
+    if (webContents && typeof webContents.getAllWebContents === 'function') {
+      for (const wc of webContents.getAllWebContents()) __fgHookWc(wc);
+    }
+  } catch (_) {}
+})();
+${MAIN_PATCH_END}\n`;
+
+            fs.writeFileSync(mainJsPath, mainCode.trimEnd() + mainHook, 'utf8');
+            patchedKeys.push('main.js');
+        } catch (_) {}
+    }
+
     // Strip checksums to guarantee 0 corrupt alerts
     stripChecksums(appRoot, patchedKeys);
 
@@ -266,6 +384,24 @@ export function removeChatStyles(appRoot) {
                 try { fs.unlinkSync(p); } catch (_) {}
             }
         }
+    }
+
+    const mainJsPath = getMainJsPath(appRoot);
+    if (mainJsPath) {
+        try {
+            const mainBackupPath = `${mainJsPath}.bak`;
+            if (fs.existsSync(mainBackupPath)) {
+                fs.copyFileSync(mainBackupPath, mainJsPath);
+                fs.unlinkSync(mainBackupPath);
+            } else {
+                let mainCode = fs.readFileSync(mainJsPath, 'utf8');
+                if (mainCode.includes(MAIN_PATCH_START)) {
+                    mainCode = mainCode.replace(MAIN_PATCH_REGEX, '');
+                    fs.writeFileSync(mainJsPath, mainCode, 'utf8');
+                }
+            }
+            restoredKeys.push('main.js');
+        } catch (_) {}
     }
 
     restoreChecksums(appRoot, restoredKeys);

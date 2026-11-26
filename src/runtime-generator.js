@@ -21,7 +21,8 @@ export function generateRuntimeJs(config = {}) {
     var _forceRTL = Boolean(_config.forceRTL);
 
     var HTML = document.documentElement;
-    var isStandalone = (location.pathname || '').toLowerCase().indexOf('agent') !== -1;
+    var isStandalone = (location.pathname || '').toLowerCase().indexOf('agent') !== -1 ||
+        /^https?:\\/\\/(?:127\\.0\\.0\\.1|localhost):\\d+/i.test(location.href || '');
 
     if (isStandalone) {
         HTML.classList.add('fantigravity-standalone');
@@ -113,7 +114,7 @@ export function generateRuntimeJs(config = {}) {
         if (cfg.fontFamily === 'Dubai') {
             faFont = "'Dubai', 'Vazirmatn', -apple-system, BlinkMacSystemFont, 'Segoe UI', Tahoma, sans-serif";
         } else if (cfg.fontFamily === 'custom' && rawCustom) {
-            faFont = "'UserPersianFont', 'Vazirmatn', 'Dubai', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
+            faFont = "'" + rawCustom + "', 'UserPersianFont', 'Vazirmatn', 'Dubai', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
         } else if (cfg.fontFamily === 'System Default') {
             faFont = "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'IRANSans', 'Tahoma', Roboto, sans-serif";
         }

@@ -2,6 +2,12 @@
 
 All notable changes to the "FAntigravity IDE" extension will be documented in this file.
 
+## [1.0.5] - 2026-11-26
+
+### Fixed
+- **Antigravity IDE 1.107+ Webview / Iframe Support**: Added Electron `out/main.js` frame injection hook (`web-contents-created` + `did-frame-finish-load`) to support the new `antigravity.panel` webview iframe architecture (`http://127.0.0.1` / `localhost`).
+- **Local Font Bridge**: Served `Vazirmatn-Variable.woff2` and `Dubai-Regular.ttf` from the local HTTP bridge server (`127.0.0.1:41718`) for seamless font rendering inside isolated agent iframes.
+
 ## [1.0.4] - 2026-10-22
 
 ### Documentation

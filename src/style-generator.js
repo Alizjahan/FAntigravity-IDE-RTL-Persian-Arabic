@@ -89,7 +89,7 @@ export function generateChatStyles(config = {}) {
     if (fontFamily === 'Dubai' || fontFamily === FONTS.DUBAI) {
         faFontStack = "'Dubai', 'Vazirmatn', -apple-system, BlinkMacSystemFont, 'Segoe UI', Tahoma, sans-serif";
     } else if (fontFamily === 'custom' && rawCustom) {
-        faFontStack = `'UserPersianFont', 'Vazirmatn', 'Dubai', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif`;
+        faFontStack = `'${rawCustom}', 'UserPersianFont', 'Vazirmatn', 'Dubai', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif`;
     } else if (fontFamily === 'System Default' || fontFamily === FONTS.SYSTEM_DEFAULT) {
         faFontStack = "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'IRANSans', 'Tahoma', Roboto, sans-serif";
     }
