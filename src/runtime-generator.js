@@ -67,6 +67,13 @@ export function generateRuntimeJs(config = {}) {
             "    font-weight: 100 900;\\n" +
             "    font-style: normal;\\n" +
             "    font-display: swap;\\n" +
+            "}\\n" +
+            "@font-face {\\n" +
+            "    font-family: 'Snapp';\\n" +
+            "    src: local('Snapp'), local('SnappWeb2.0-Regular'), url('./SnappWeb2.0-Regular.woff') format('woff');\\n" +
+            "    font-weight: 100 900;\\n" +
+            "    font-style: normal;\\n" +
+            "    font-display: swap;\\n" +
             "}\\n";
 
         // 1. English Font with Unicode-Range: restricts English font strictly to Latin glyphs
@@ -113,6 +120,8 @@ export function generateRuntimeJs(config = {}) {
         var faFont = "'Vazirmatn', 'Dubai', -apple-system, BlinkMacSystemFont, 'Segoe UI', Tahoma, sans-serif";
         if (cfg.fontFamily === 'Dubai') {
             faFont = "'Dubai', 'Vazirmatn', -apple-system, BlinkMacSystemFont, 'Segoe UI', Tahoma, sans-serif";
+        } else if (cfg.fontFamily === 'Snapp') {
+            faFont = "'Snapp', 'Vazirmatn', -apple-system, BlinkMacSystemFont, 'Segoe UI', Tahoma, sans-serif";
         } else if (cfg.fontFamily === 'custom' && rawCustom) {
             faFont = "'" + rawCustom + "', 'UserPersianFont', 'Vazirmatn', 'Dubai', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
         } else if (cfg.fontFamily === 'System Default') {

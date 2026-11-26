@@ -80,7 +80,7 @@
 ۳. روی دکمه **Install** کلیک کرده و سپس پنجره را Reload نمایید.
 
 ### روش دوم: نصب آفلاین از طریق بسته VSIX
-۱. فایل `fantigravity-ide-1.0.4.vsix` را تهیه کنید.
+۱. فایل `fantigravity-ide-1.0.5.vsix` را تهیه کنید.
 ۲. در بخش Extensions منوی سه نقطه بالا را باز کرده و گزینه **Install from VSIX...** را انتخاب نمایید.
 ۳. پس از اتمام نصب، پنجره را Reload نمایید.
 
@@ -93,7 +93,7 @@
 | تنظیم | توضیحات | مقدار پیش‌فرض |
 | :--- | :--- | :--- |
 | `fantigravity.chat.enabled` | فعال یا غیرفعال‌سازی حالت RTL برای چت | `true` |
-| `fantigravity.chat.fontFamily` | انتخاب فونت چت (Dubai, Vazirmatn, System, Custom) | `Dubai` |
+| `fantigravity.chat.fontFamily` | انتخاب فونت چت (Dubai, Vazirmatn, Snapp, System, Custom) | `Vazirmatn` |
 | `fantigravity.chat.customFontFamily` | نام فونت دلخواه نصب‌شده روی سیستم | `""` |
 | `fantigravity.chat.englishFontFamily` | نام فونت مجزا برای کلمات انگلیسی | `""` |
 | `fantigravity.chat.codeFontFamily` | نام فونت برای قطعه کدهای درون چت | `""` |
@@ -101,6 +101,9 @@
 | `fantigravity.chat.lineHeight` | فاصله بین خطوط (پیش‌فرض: 1.75 برای خوانایی بهینه) | `1.75` |
 | `fantigravity.chat.forceRtl` | اجبار به راست‌چین تمام متون حتی با شروع انگلیسی | `false` |
 | `fantigravity.chat.fixPersianAt` | اصلاح خودکار کلید Shift + 2 برای درج علامت @ | `true` |
+
+> [!TIP]
+> **نکته مهم درباره فونت دلخواه سیستم:** پس از وارد کردن نام فونت دلخواه سیستم (مثلاً `Kalameh`، `IRANSans` یا `B Nazanin`) در پنل کناری، حتماً روی دکمه **اعمال تغییرات و بارگذاری مجدد (Reload)** کلیک کنید تا فونت جدید ذخیره و اعمال شود.
 
 ---
 

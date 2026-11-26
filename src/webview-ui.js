@@ -487,13 +487,14 @@ export function getSidebarHtml(webview, extensionUri, config) {
                 <select id="faliz-fafont-sel" class="faliz-input">
                     <option value="Dubai" ${savedFaFont === 'Dubai' ? 'selected' : ''}>دبی (Dubai)</option>
                     <option value="Vazirmatn" ${(!savedFaFont || savedFaFont === 'Vazirmatn') ? 'selected' : ''}>وزیرمتن (Vazirmatn)</option>
+                    <option value="Snapp" ${savedFaFont === 'Snapp' ? 'selected' : ''}>اسنپ (Snapp)</option>
                     <option value="System Default" ${savedFaFont === 'System Default' ? 'selected' : ''}>پیش‌فرض سیستم</option>
-                    <option value="custom" ${(savedFaFont && savedFaFont !== 'Vazirmatn' && savedFaFont !== 'Dubai' && savedFaFont !== 'System Default') ? 'selected' : ''}>فونت دلخواه از سیستم...</option>
+                    <option value="custom" ${(savedFaFont && savedFaFont !== 'Vazirmatn' && savedFaFont !== 'Dubai' && savedFaFont !== 'Snapp' && savedFaFont !== 'System Default') ? 'selected' : ''}>فونت دلخواه از سیستم...</option>
                 </select>
             </div>
 
             <!-- Custom Font Input -->
-            <div class="faliz-row" id="faliz-customfont-row" style="display: ${(savedFaFont && savedFaFont !== 'Vazirmatn' && savedFaFont !== 'Dubai' && savedFaFont !== 'System Default') ? 'flex' : 'none'};">
+            <div class="faliz-row" id="faliz-customfont-row" style="display: ${(savedFaFont && savedFaFont !== 'Vazirmatn' && savedFaFont !== 'Dubai' && savedFaFont !== 'Snapp' && savedFaFont !== 'System Default') ? 'flex' : 'none'};">
                 <span class="faliz-label" id="faliz-txt-customfont">نام فونت سیستم:</span>
                 <input type="text" id="faliz-customfont-inp" class="faliz-input" placeholder="مثال: IRANSans" value="${customFont}">
             </div>
@@ -564,6 +565,7 @@ export function getSidebarHtml(webview, extensionUri, config) {
                 faFont: 'فونت فارسی یا عربی:',
                 optDubai: 'دبی (Dubai)',
                 optVazir: 'وزیرمتن (Vazirmatn)',
+                optSnapp: 'اسنپ (Snapp)',
                 optSys: 'پیش‌فرض سیستم',
                 optCustom: 'فونت دلخواه از سیستم...',
                 customFont: 'نام فونت سیستم:',
@@ -591,6 +593,7 @@ export function getSidebarHtml(webview, extensionUri, config) {
                 faFont: 'خط العربي أو الفارسي:',
                 optDubai: 'دبي (Dubai)',
                 optVazir: 'وزير متن (Vazirmatn)',
+                optSnapp: 'سناب (Snapp)',
                 optSys: 'الافتراضي للنظام',
                 optCustom: 'خط مخصص من النظام...',
                 customFont: 'اسم الخط في النظام:',
@@ -618,6 +621,7 @@ export function getSidebarHtml(webview, extensionUri, config) {
                 faFont: 'Persian or Arabic Font:',
                 optDubai: 'Dubai',
                 optVazir: 'Vazirmatn',
+                optSnapp: 'Snapp',
                 optSys: 'System Default',
                 optCustom: 'Custom System Font...',
                 customFont: 'System Font Name:',
@@ -709,8 +713,9 @@ export function getSidebarHtml(webview, extensionUri, config) {
             // Select options text
             selFaFont.options[0].textContent = t.optDubai;
             selFaFont.options[1].textContent = t.optVazir;
-            selFaFont.options[2].textContent = t.optSys;
-            selFaFont.options[3].textContent = t.optCustom;
+            selFaFont.options[2].textContent = t.optSnapp;
+            selFaFont.options[3].textContent = t.optSys;
+            selFaFont.options[4].textContent = t.optCustom;
 
             // Placeholders
             inpCustomFont.placeholder = t.customPlaceholder;

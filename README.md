@@ -73,8 +73,8 @@ Unlike global RTL patches that interfere with editor tabs, code buffers, or term
 
 | Component | Applied Direction | Typography |
 | :--- | :--- | :--- |
-| AI Chat Messages (User & Assistant) | Auto RTL / LTR | Dubai / Vazirmatn / System / Custom |
-| AI Chat Prompt Input (Textarea / Widget) | Auto RTL / LTR | Dubai / Vazirmatn / System / Custom |
+| AI Chat Messages (User & Assistant) | Auto RTL / LTR | Dubai / Vazirmatn / Snapp / System / Custom |
+| AI Chat Prompt Input (Textarea / Widget) | Auto RTL / LTR | Dubai / Vazirmatn / Snapp / System / Custom |
 | English Words in Chat | LTR Glyphs | Custom English Font (Isolated Unicode Range) |
 | Chat Code Blocks (`pre`, `code`) | Strict LTR | Custom Code Font / Editor Monospace |
 | Math Formulas (KaTeX / MathML / MathJax) | Strict LTR (Isolated) | Standard KaTeX / MathML Fonts |
@@ -93,7 +93,7 @@ Unlike global RTL patches that interfere with editor tabs, code buffers, or term
 3. Click **Install**, then reload the window.
 
 ### Method 2: Offline VSIX Package
-1. Download `fantigravity-ide-1.0.4.vsix` from the [Releases](https://github.com/Alizjahan/FAntigravity-IDE-RTL-Persian-arabic/releases) section.
+1. Download `fantigravity-ide-1.0.5.vsix` from the [Releases](https://github.com/Alizjahan/FAntigravity-IDE-RTL-Persian-arabic/releases) section.
 2. In the Extensions view, click the `···` menu at the top-right and select **Install from VSIX...**.
 3. Select the file and reload the IDE.
 
@@ -106,7 +106,7 @@ Accessible via `Ctrl + ,` (or `Cmd + ,`) by searching `FAntigravity`:
 | Setting | Description | Default |
 | :--- | :--- | :--- |
 | `fantigravity.chat.enabled` | Enable or disable RTL layout for AI Chat | `true` |
-| `fantigravity.chat.fontFamily` | Selected font family (`Dubai`, `Vazirmatn`, `System`, `Custom`) | `Dubai` |
+| `fantigravity.chat.fontFamily` | Selected font family (`Dubai`, `Vazirmatn`, `Snapp`, `System`, `Custom`) | `Vazirmatn` |
 | `fantigravity.chat.customFontFamily` | Name of locally installed font on your OS | `""` |
 | `fantigravity.chat.englishFontFamily` | Dedicated font for English words via Unicode Range | `""` |
 | `fantigravity.chat.codeFontFamily` | Custom font for code snippets inside chat | `""` |
@@ -114,6 +114,9 @@ Accessible via `Ctrl + ,` (or `Cmd + ,`) by searching `FAntigravity`:
 | `fantigravity.chat.lineHeight` | Line height ratio (`1.75` recommended for Persian/Arabic) | `1.75` |
 | `fantigravity.chat.forceRtl` | Force all messages to RTL regardless of starting character | `false` |
 | `fantigravity.chat.fixPersianAt` | Auto-remap `Shift + 2` to `@` in Persian keyboard layout | `true` |
+
+> [!TIP]
+> **Applying Custom System Fonts:** After typing a custom system font name (such as `Kalameh`, `IRANSans`, or `B Nazanin`) in the sidebar panel, be sure to click **Apply & Reload Window** for the custom font to be saved and applied.
 
 ---
 

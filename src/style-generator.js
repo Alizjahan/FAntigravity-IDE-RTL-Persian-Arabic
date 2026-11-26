@@ -17,6 +17,14 @@ export function getEmbeddedFonts() {
     font-style: normal;
     font-display: swap;
 }
+
+@font-face {
+    font-family: 'Snapp';
+    src: local('Snapp'), local('SnappWeb2.0-Regular'), url('./SnappWeb2.0-Regular.woff') format('woff');
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: swap;
+}
 `;
 }
 
@@ -88,6 +96,8 @@ export function generateChatStyles(config = {}) {
     let faFontStack = "'Vazirmatn', 'Dubai', -apple-system, BlinkMacSystemFont, 'Segoe UI', Tahoma, sans-serif";
     if (fontFamily === 'Dubai' || fontFamily === FONTS.DUBAI) {
         faFontStack = "'Dubai', 'Vazirmatn', -apple-system, BlinkMacSystemFont, 'Segoe UI', Tahoma, sans-serif";
+    } else if (fontFamily === 'Snapp' || fontFamily === FONTS.SNAPP) {
+        faFontStack = "'Snapp', 'Vazirmatn', -apple-system, BlinkMacSystemFont, 'Segoe UI', Tahoma, sans-serif";
     } else if (fontFamily === 'custom' && rawCustom) {
         faFontStack = `'${rawCustom}', 'UserPersianFont', 'Vazirmatn', 'Dubai', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif`;
     } else if (fontFamily === 'System Default' || fontFamily === FONTS.SYSTEM_DEFAULT) {

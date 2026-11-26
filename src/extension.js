@@ -73,13 +73,15 @@ function startBridgeServer(extensionPath) {
                 return;
             }
 
-            if (req.url && (req.url.startsWith('/Vazirmatn-Variable.woff2') || req.url.startsWith('/Dubai-Regular.ttf'))) {
+            if (req.url && (req.url.startsWith('/Vazirmatn-Variable.woff2') || req.url.startsWith('/Dubai-Regular.ttf') || req.url.startsWith('/SnappWeb2.0-Regular.woff'))) {
                 const isVazir = req.url.startsWith('/Vazirmatn-Variable.woff2');
-                const fileName = isVazir ? 'Vazirmatn-Variable.woff2' : 'Dubai-Regular.ttf';
+                const isSnapp = req.url.startsWith('/SnappWeb2.0-Regular.woff');
+                const fileName = isVazir ? 'Vazirmatn-Variable.woff2' : (isSnapp ? 'SnappWeb2.0-Regular.woff' : 'Dubai-Regular.ttf');
+                const contentType = isVazir ? 'font/woff2' : (isSnapp ? 'font/woff' : 'font/ttf');
                 const fontPath = path.join(extensionPath, 'assets', 'fonts', fileName);
                 if (fs.existsSync(fontPath)) {
                     res.writeHead(200, {
-                        'Content-Type': isVazir ? 'font/woff2' : 'font/ttf',
+                        'Content-Type': contentType,
                         'Cache-Control': 'public, max-age=86400'
                     });
                     fs.createReadStream(fontPath).pipe(res);

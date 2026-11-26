@@ -81,7 +81,7 @@
 3. اضغط على **Install** ثم أعد تشغيل النافذة (Reload Window).
 
 ### الطريقة الثانية: التثبيت اليدوي عبر ملف VSIX
-1. حمّل ملف الحزمة `fantigravity-ide-1.0.4.vsix`.
+1. حمّل ملف الحزمة `fantigravity-ide-1.0.5.vsix`.
 2. من قائمة الإضافات (Extensions)، اضغط على القائمة (···) في الأعلى واختر **Install from VSIX...**.
 3. حدد الملف ثم أعد تشغيل النافذة بعد اكتمال التثبيت.
 
@@ -94,7 +94,7 @@
 | الإعداد | الوصف | القيمة الافتراضية |
 | :--- | :--- | :--- |
 | `fantigravity.chat.enabled` | تفعيل أو تعطيل محاذاة RTL لصندوق المحادثة | `true` |
-| `fantigravity.chat.fontFamily` | اختيار الخط (Dubai, Vazirmatn, System, Custom) | `Dubai` |
+| `fantigravity.chat.fontFamily` | اختيار الخط (Dubai, Vazirmatn, Snapp, System, Custom) | `Vazirmatn` |
 | `fantigravity.chat.customFontFamily` | اسم الخط العربي المخصص المثبت على نظامك | `""` |
 | `fantigravity.chat.englishFontFamily` | خط الكلمات الإنجليزية المستقل | `""` |
 | `fantigravity.chat.codeFontFamily` | خط كتل الأكواد البرمجية | `""` |
@@ -102,6 +102,9 @@
 | `fantigravity.chat.lineHeight` | تباعد الأسطر (مثالي للقراءة العربية) | `1.75` |
 | `fantigravity.chat.forceRtl` | فرض اتجاه اليمين لجميع النصوص | `false` |
 | `fantigravity.chat.fixPersianAt` | تصحيح زر Shift + 2 لكتابة @ | `true` |
+
+> [!TIP]
+> **ملاحظة مهمة حول الخط المخصص من النظام:** بعد كتابة اسم الخط المخصص المثبت على نظامك في اللوحة الجانبية، تأكد من النقر على زر **تطبيق التغييرات وإعادة التحميل (Reload)** لحفظ الخط وتفعيله.
 
 ---
 

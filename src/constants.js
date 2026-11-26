@@ -26,6 +26,7 @@ export const ARABIC_PERSIAN_RE = /[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50
 export const FONTS = {
     VAZIRMATN: 'Vazirmatn',
     DUBAI: 'Dubai',
+    SNAPP: 'Snapp',
     SYSTEM_DEFAULT: 'System Default',
     CUSTOM: 'custom'
 };

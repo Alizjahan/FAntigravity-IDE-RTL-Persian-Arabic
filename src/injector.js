@@ -188,11 +188,15 @@ export function injectChatStyles(appRoot, config) {
             const fontsSrcDir = path.join(__dirname, '..', 'assets', 'fonts');
             const vazirSrc = path.join(fontsSrcDir, 'Vazirmatn-Variable.woff2');
             const dubaiSrc = path.join(fontsSrcDir, 'Dubai-Regular.ttf');
+            const snappSrc = path.join(fontsSrcDir, 'SnappWeb2.0-Regular.woff');
             if (fs.existsSync(vazirSrc)) {
                 fs.copyFileSync(vazirSrc, path.join(dir, 'Vazirmatn-Variable.woff2'));
             }
             if (fs.existsSync(dubaiSrc)) {
                 fs.copyFileSync(dubaiSrc, path.join(dir, 'Dubai-Regular.ttf'));
+            }
+            if (fs.existsSync(snappSrc)) {
+                fs.copyFileSync(snappSrc, path.join(dir, 'SnappWeb2.0-Regular.woff'));
             }
         } catch (err) {
             return {
@@ -285,10 +289,12 @@ export function injectChatStyles(appRoot, config) {
         const jsRaw = __fgFs.existsSync(__fgJsPath) ? __fgFs.readFileSync(__fgJsPath, 'utf8') : '';
         const css = cssRaw
           .replace(/url\\(['"]?\\.\\/Vazirmatn-Variable\\.woff2['"]?\\)/g, "url('" + __fgBridge + "/Vazirmatn-Variable.woff2')")
-          .replace(/url\\(['"]?\\.\\/Dubai-Regular\\.ttf['"]?\\)/g, "url('" + __fgBridge + "/Dubai-Regular.ttf')");
+          .replace(/url\\(['"]?\\.\\/Dubai-Regular\\.ttf['"]?\\)/g, "url('" + __fgBridge + "/Dubai-Regular.ttf')")
+          .replace(/url\\(['"]?\\.\\/SnappWeb2\\.0-Regular\\.woff['"]?\\)/g, "url('" + __fgBridge + "/SnappWeb2.0-Regular.woff')");
         const js = jsRaw
           .replace(/url\\(['"]?\\.\\/Vazirmatn-Variable\\.woff2['"]?\\)/g, "url('" + __fgBridge + "/Vazirmatn-Variable.woff2')")
-          .replace(/url\\(['"]?\\.\\/Dubai-Regular\\.ttf['"]?\\)/g, "url('" + __fgBridge + "/Dubai-Regular.ttf')");
+          .replace(/url\\(['"]?\\.\\/Dubai-Regular\\.ttf['"]?\\)/g, "url('" + __fgBridge + "/Dubai-Regular.ttf')")
+          .replace(/url\\(['"]?\\.\\/SnappWeb2\\.0-Regular\\.woff['"]?\\)/g, "url('" + __fgBridge + "/SnappWeb2.0-Regular.woff')");
         const boot = '(() => { if (window.__FANTIGRAVITY_IDE_LOADED__) return; window.__FANTIGRAVITY_IDE_LOADED__ = true; try { var s = document.getElementById("fantigravity-base-css"); if (!s) { s = document.createElement("style"); s.id = "fantigravity-base-css"; (document.head || document.documentElement).appendChild(s); } s.textContent = ' + JSON.stringify(css) + '; } catch (_) {} try { ' + js + ' } catch (e) { console.error("FAntigravity IDE iframe error:", e); } })();';
         frame.executeJavaScript(boot).catch(() => {});
       } catch (_) {}
@@ -378,7 +384,7 @@ export function removeChatStyles(appRoot) {
     // Clean assets
     const assetDirs = new Set(targets.map(t => t.dir));
     for (const dir of assetDirs) {
-        for (const file of [CSS_FILENAME, JS_FILENAME, STATE_FILENAME, 'Vazirmatn-Variable.woff2', 'Dubai-Regular.ttf']) {
+        for (const file of [CSS_FILENAME, JS_FILENAME, STATE_FILENAME, 'Vazirmatn-Variable.woff2', 'Dubai-Regular.ttf', 'SnappWeb2.0-Regular.woff']) {
             const p = path.join(dir, file);
             if (fs.existsSync(p)) {
                 try { fs.unlinkSync(p); } catch (_) {}
