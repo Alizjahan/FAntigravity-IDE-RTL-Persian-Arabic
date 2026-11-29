@@ -30,7 +30,7 @@ Read and write smoothly in Persian and Arabic inside your AI Chat without affect
 
 <div align="center">
 
-### 📸 Tri-Lingual Settings Panel (Fa / Ar / En)
+### Tri-Lingual Settings Panel (Fa / Ar / En)
 
 | فارسی (Persian) | العربية (Arabic) | English |
 | :---: | :---: | :---: |
@@ -147,6 +147,6 @@ Press `Ctrl + Shift + P` (or `Cmd + Shift + P`) to access:
 
 ---
 
-## 📄 License
+## License
 
 This project is licensed under the [MIT License](LICENSE).
